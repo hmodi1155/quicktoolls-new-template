@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickToolls — Fast, Private Browser Utilities for Text, Images &amp; PDF</title>
+  <meta name="description" content="Free client-side online tools for images, PDFs, text analysis, and developers. Everything runs directly in your browser with zero file uploads.">
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <link rel="canonical" href="https://quicktoolls.com/">
+  <link rel="alternate" hreflang="en" href="https://quicktoolls.com/">
+  <link rel="alternate" hreflang="ar" href="https://quicktoolls.com/ar/">
+  <link rel="alternate" hreflang="es" href="https://quicktoolls.com/es/">
+  <link rel="alternate" hreflang="x-default" href="https://quicktoolls.com/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "QuickToolls",
+    "url": "https://quicktoolls.com/",
+    "inLanguage": "en",
+    "description": "Fast, client-side web utilities for images, PDFs, text processing, and developer workflows."
+  }
+  </script>
+</head>
+<body data-root="./">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" aria-label="QuickToolls Home">
+        <img src="./assets/img/favicon.svg" alt="" class="brand-logo" width="38" height="38">
+        <span>Quick<span class="brand-accent">Toolls</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="./index.html" class="active">All Tools</a>
+        <a href="./guides/index.html" class="">Guides</a>
+        <a href="./about.html" class="">About</a>
+        <a href="./contact.html" class="">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="Quick Jump">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="cmd-trigger-label">Quick Jump</span>
+          <span class="kbd-badge">Ctrl K</span>
+        </button>
+
+        <div class="lang-switcher" aria-label="Language">
+          <a href="./index.html" class="active" hreflang="en">EN</a>
+          <a href="./ar/index.html" class="" hreflang="ar">AR</a>
+          <a href="./es/index.html" class="" hreflang="es">ES</a>
+        </div>
+
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"></button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge-pill">
+          <span class="badge-dot"></span>
+          <span>100% Client-Side Processing &bull; Zero File Uploads</span>
+        </div>
+        <h1>Professional Browser Utilities Built for <span class="gradient-text">Speed &amp; Privacy</span></h1>
+        <p class="hero-subtitle">Compress images, organize PDFs, analyze text, and validate code directly inside your browser. No sign-ups, no server delays, and instant results.</p>
+
+        <div class="search-wrap">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="toolSearch" class="search-input" placeholder="Filter tools (e.g., word counter, image compressor, JSON, WebP)..." aria-label="Filter tools">
+          <span class="kbd-badge search-shortcut">Ctrl + K</span>
+        </div>
+
+        <div class="category-pills" role="tablist" aria-label="Tool categories">
+          <button class="pill-btn active" type="button" data-filter="all">All Categories</button>
+          <button class="pill-btn" type="button" data-filter="text">Text &amp; Writing</button>
+          <button class="pill-btn" type="button" data-filter="image">Image Studio</button>
+          <button class="pill-btn" type="button" data-filter="pdf">PDF Suite</button>
+          <button class="pill-btn" type="button" data-filter="dev">Developer</button>
+          <button class="pill-btn" type="button" data-filter="calc">Calculators</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pinned-section" id="pinnedSection">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Pinned Favorites</h2>
+            <p>Quick access to your starred utilities stored locally in this browser.</p>
+          </div>
+        </div>
+        <div class="tools-grid" id="pinnedGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="tools">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Featured Browser Utilities</h2>
+            <p>Click the star icon on any card to pin it to your personal workspace.</p>
+          </div>
+        </div>
+
+        <div class="tools-grid">
+          <div class="tool-card-wrap" data-tool-id="word-counter">
+            <button type="button" class="pin-btn" aria-label="Pin Word Counter"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+            <a href="./tools/word-counter/index.html" class="tool-card" data-category="text">
+              <div class="tool-card-top">
+                <div class="tool-icon">Aa</div>
+                <span class="tool-tag">Text</span>
+              </div>
+              <h3>Word &amp; Character Counter</h3>
+              <p>Measure words, characters, sentences, reading time, and top keyword density in real time.</p>
+              <div class="tool-card-footer"><span>Open Utility</span><span>&rarr;</span></div>
+            </a>
+          </div>
+
+          <div class="tool-card-wrap" data-tool-id="image-compressor">
+            <button type="button" class="pin-btn" aria-label="Pin Image Compressor"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+            <a href="./tools/image-compressor/index.html" class="tool-card" data-category="image">
+              <div class="tool-card-top">
+                <div class="tool-icon">IMG</div>
+                <span class="tool-tag">Image</span>
+              </div>
+              <h3>Image Compressor &amp; WebP Converter</h3>
+              <p>Compress PNG, JPG, and WebP photos locally with custom quality, max-width resize, and instant size savings.</p>
+              <div class="tool-card-footer"><span>Open Utility</span><span>&rarr;</span></div>
+            </a>
+          </div>
+
+          <div class="tool-card-wrap" data-tool-id="json-formatter">
+            <button type="button" class="pin-btn" aria-label="Pin JSON Formatter"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+            <a href="./tools/json-formatter/index.html" class="tool-card" data-category="dev">
+              <div class="tool-card-top">
+                <div class="tool-icon">{}</div>
+                <span class="tool-tag">Developer</span>
+              </div>
+              <h3>JSON Formatter &amp; Validator</h3>
+              <p>Beautify, minify, and diagnose exact syntax errors in JSON payloads without sending data to remote APIs.</p>
+              <div class="tool-card-footer"><span>Open Utility</span><span>&rarr;</span></div>
+            </a>
+          </div>
+
+          <div class="tool-card-wrap" data-tool-id="pdf-merge">
+            <button type="button" class="pin-btn" aria-label="Pin PDF Organizer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+            <a href="./tools/word-counter/index.html" class="tool-card" data-category="pdf">
+              <div class="tool-card-top">
+                <div class="tool-icon">PDF</div>
+                <span class="tool-tag">PDF</span>
+              </div>
+              <h3>PDF Merge &amp; Page Organizer</h3>
+              <p>Combine multiple PDF documents, reorder pages, or strip unneeded sheets securely in browser memory.</p>
+              <div class="tool-card-footer"><span>Open Utility</span><span>&rarr;</span></div>
+            </a>
+          </div>
+
+          <div class="tool-card-wrap" data-tool-id="percentage-calc">
+            <button type="button" class="pin-btn" aria-label="Pin Percentage Calculator"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+            <a href="./tools/word-counter/index.html" class="tool-card" data-category="calc">
+              <div class="tool-card-top">
+                <div class="tool-icon">%</div>
+                <span class="tool-tag">Calculator</span>
+              </div>
+              <h3>Percentage &amp; Margin Calculator</h3>
+              <p>Calculate percentage changes, discounts, tax splits, and profit margins with step-by-step clarity.</p>
+              <div class="tool-card-footer"><span>Open Utility</span><span>&rarr;</span></div>
+            </a>
+          </div>
+
+          <div class="tool-card-wrap" data-tool-id="text-cleaner">
+            <button type="button" class="pin-btn" aria-label="Pin Text Cleaner"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+            <a href="./tools/word-counter/index.html" class="tool-card" data-category="text">
+              <div class="tool-card-top">
+                <div class="tool-icon">TXT</div>
+                <span class="tool-tag">Text</span>
+              </div>
+              <h3>Text Cleaner &amp; Case Converter</h3>
+              <p>Strip extra whitespace, normalize line breaks, and transform text between uppercase, lowercase, and title case.</p>
+              <div class="tool-card-footer"><span>Open Utility</span><span>&rarr;</span></div>
+            </a>
+          </div>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          No tools matched your filter. Try searching for <strong>word</strong>, <strong>image</strong>, or <strong>JSON</strong>.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Built Like Modern Developer Software</h2>
+            <p>Why thousands of creators and engineers rely on QuickToolls every day.</p>
+          </div>
+        </div>
+        <div class="features-grid">
+          <div class="feature-box">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>Zero Server Uploads</h3>
+            <p>Your documents, photos, and code execute inside local browser memory using HTML5 Canvas and Web APIs—never transmitted over the network.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3>Instant Zero-Bloat Speed</h3>
+            <p>Hand-crafted static architecture with zero heavy framework overhead delivers sub-second load times on both desktop and mobile.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3>Native Multilingual Experience</h3>
+            <p>Full localization across English, Arabic (RTL), and Spanish—including dedicated technical guides and localized interface controls.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Practical Guides &amp; Technical Tutorials</h2>
+            <p>Actionable walkthroughs on image compression, JSON debugging, and content optimization.</p>
+          </div>
+          <a href="./guides/index.html" class="btn btn-secondary">Browse All Guides</a>
+        </div>
+
+        <div class="guides-grid">
+          <a href="./guides/webp-vs-avif-guide/index.html" class="guide-card">
+            <span class="guide-meta">Image Optimization &bull; 6 min read</span>
+            <h3>WebP vs. AVIF vs. JPEG: Which Image Format Should You Use in 2026?</h3>
+            <p>Compare compression savings, browser compatibility, transparency support, and encoding speed to pick the ideal format for every asset.</p>
+            <span class="read-more">Read full guide &rarr;</span>
+          </a>
+
+          <a href="./guides/json-validation-guide/index.html" class="guide-card">
+            <span class="guide-meta">Developer Workflows &bull; 5 min read</span>
+            <h3>Common JSON Syntax Errors and How to Debug API Payloads Safely</h3>
+            <p>Learn how to spot trailing commas, unescaped quotes, and encoding mismatches—and why client-side validators protect API keys.</p>
+            <span class="read-more">Read full guide &rarr;</span>
+          </a>
+
+          <a href="./tools/word-counter/index.html" class="guide-card">
+            <span class="guide-meta">Writing &amp; SEO &bull; Interactive Reference</span>
+            <h3>Ideal Character &amp; Word Count Targets for Search Snippets and Articles</h3>
+            <p>Use our benchmark table alongside the live Word Counter to keep titles, meta descriptions, and guides crisp and readable.</p>
+            <span class="read-more">Open tool &amp; guide &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="./index.html" class="brand">
+            <img src="./assets/img/favicon.svg" alt="" class="brand-logo" width="36" height="36">
+            <span>Quick<span class="brand-accent">Toolls</span></span>
+          </a>
+          <p>Fast, privacy-first browser utilities engineered for writers, designers, students, and developers. Zero server uploads.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Popular Utilities</h4>
+          <ul>
+            <li><a href="./tools/word-counter/index.html">Word &amp; Character Counter</a></li>
+            <li><a href="./tools/image-compressor/index.html">Image Compressor &amp; WebP</a></li>
+            <li><a href="./tools/json-formatter/index.html">JSON Formatter &amp; Validator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides &amp; Languages</h4>
+          <ul>
+            <li><a href="./guides/index.html">Technical Guides</a></li>
+            <li><a href="./guides/webp-vs-avif-guide/index.html">WebP vs. AVIF Guide</a></li>
+            <li><a href="./ar/index.html">النسخة العربية</a></li>
+            <li><a href="./es/index.html">Versión en Español</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company &amp; Legal</h4>
+          <ul>
+            <li><a href="./about.html">About QuickToolls</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 QuickToolls (quicktoolls.com). All rights reserved.</span>
+        <span>Built for speed and client-side privacy.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>

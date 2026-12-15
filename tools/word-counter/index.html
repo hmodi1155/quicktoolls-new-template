@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word &amp; Character Counter Online — Real-Time Text Metrics | QuickToolls</title>
+  <meta name="description" content="Count words, characters with and without spaces, sentences, paragraphs, reading time, and top keyword density instantly in your browser.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+  <link rel="canonical" href="https://quicktoolls.com/tools/word-counter/">
+  <link rel="alternate" hreflang="en" href="https://quicktoolls.com/tools/word-counter/">
+  <link rel="alternate" hreflang="ar" href="https://quicktoolls.com/ar/tools/word-counter/">
+  <link rel="alternate" hreflang="x-default" href="https://quicktoolls.com/tools/word-counter/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "QuickToolls Word & Character Counter",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body data-root="../../">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" aria-label="QuickToolls Home">
+        <img src="../../assets/img/favicon.svg" alt="" class="brand-logo" width="38" height="38">
+        <span>Quick<span class="brand-accent">Toolls</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="./index.html" class="active">All Tools</a>
+        <a href="../../guides/index.html" class="">Guides</a>
+        <a href="../../about.html" class="">About</a>
+        <a href="../../contact.html" class="">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="Quick Jump">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="cmd-trigger-label">Quick Jump</span>
+          <span class="kbd-badge">Ctrl K</span>
+        </button>
+
+        <div class="lang-switcher" aria-label="Language">
+          <a href="./index.html" class="active" hreflang="en">EN</a>
+          <a href="../../ar/tools/word-counter/index.html" class="" hreflang="ar">AR</a>
+          <a href="../../es/index.html" class="" hreflang="es">ES</a>
+        </div>
+
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"></button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a>
+      <span>/</span>
+      <a href="../../index.html#tools">Text Tools</a>
+      <span>/</span>
+      <span>Word &amp; Character Counter</span>
+    </nav>
+
+    <div class="tool-header">
+      <h1>Word &amp; Character Counter</h1>
+      <p>Measure exact word count, characters (with and without spaces), sentences, reading duration, and top keyword frequency in real time.</p>
+    </div>
+
+    <section class="workspace-card" aria-label="Word Counter Workspace">
+      <div class="stats-bar">
+        <div class="stat-tile"><span class="stat-value" id="statWords">0</span><span class="stat-label">Words</span></div>
+        <div class="stat-tile"><span class="stat-value" id="statChars">0</span><span class="stat-label">Characters</span></div>
+        <div class="stat-tile"><span class="stat-value" id="statCharsNoSpace">0</span><span class="stat-label">No Spaces</span></div>
+        <div class="stat-tile"><span class="stat-value" id="statSentences">0</span><span class="stat-label">Sentences</span></div>
+        <div class="stat-tile"><span class="stat-value" id="statParagraphs">0</span><span class="stat-label">Paragraphs</span></div>
+        <div class="stat-tile"><span class="stat-value" id="statReadTime">0 min</span><span class="stat-label">Reading Time</span></div>
+      </div>
+
+      <label for="wcInput" class="sr-only">Enter or paste your text</label>
+      <textarea id="wcInput" class="tool-textarea" placeholder="Paste or start typing your article, essay, meta description, or social post here..."></textarea>
+
+      <div class="tool-toolbar">
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="btnCopy">Copy Text</button>
+          <button type="button" class="btn btn-secondary" id="btnTrim">Clean Spaces</button>
+          <button type="button" class="btn btn-secondary" id="btnUpper">UPPERCASE</button>
+          <button type="button" class="btn btn-secondary" id="btnLower">lowercase</button>
+          <button type="button" class="btn btn-secondary" id="btnDownload">Download .TXT</button>
+          <button type="button" class="btn btn-secondary" id="btnClear">Clear</button>
+        </div>
+        <div class="privacy-note"><span>&#10003; 100% local browser execution</span></div>
+      </div>
+
+      <div class="keyword-box">
+        <h3>Top Keyword Density</h3>
+        <div class="keyword-list" id="keywordList"></div>
+      </div>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <article class="editorial-card prose">
+      <h2>How to Use the Word &amp; Character Counter Effectively</h2>
+      <p>Whether you are drafting a search-optimized blog post, trimming an academic abstract to fit a strict submission cap, or checking meta tag lengths, accurate text metrics prevent last-minute rewrites. Paste your draft above to inspect six core metrics simultaneously—without uploading your unpublished work to a remote server.</p>
+
+      <h3>Recommended Length Benchmarks by Platform</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Content Type</th><th>Target Length</th><th>Why It Matters</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>SEO Title Tag</td><td>50 – 60 characters</td><td>Prevents truncation in Google desktop and mobile search snippets.</td></tr>
+            <tr><td>Meta Description</td><td>140 – 158 characters</td><td>Maximizes click-through clarity before ellipsis cutoffs appear.</td></tr>
+            <tr><td>In-Depth Blog Guide</td><td>900 – 1,800 words</td><td>Provides enough room for worked examples, tables, and clear answers.</td></tr>
+            <tr><td>X (Twitter) Standard Post</td><td>Up to 280 characters</td><td>Counts spaces and punctuation toward the hard character ceiling.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <p><strong>Privacy Note:</strong> All tokenization runs locally inside your browser tab, so you can safely analyze confidential reports, client proposals, or unreleased drafts.</p>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How is reading time calculated?</summary>
+          <div class="faq-answer">Reading time divides total word count by 200 words per minute—the standard benchmark for comfortable adult silent reading on screens—and rounds up to the nearest minute.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Why does "Characters (No Spaces)" differ from standard character count?</summary>
+          <div class="faq-answer">Standard character count includes every space, tab, and line break. "No Spaces" excludes whitespace, which is commonly required by translation agencies and academic journals.</div>
+        </details>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="../../index.html" class="brand">
+            <img src="../../assets/img/favicon.svg" alt="" class="brand-logo" width="36" height="36">
+            <span>Quick<span class="brand-accent">Toolls</span></span>
+          </a>
+          <p>Fast, privacy-first browser utilities engineered for writers, designers, students, and developers. Zero server uploads.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Popular Utilities</h4>
+          <ul>
+            <li><a href="../../tools/word-counter/index.html">Word &amp; Character Counter</a></li>
+            <li><a href="../../tools/image-compressor/index.html">Image Compressor &amp; WebP</a></li>
+            <li><a href="../../tools/json-formatter/index.html">JSON Formatter &amp; Validator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides &amp; Languages</h4>
+          <ul>
+            <li><a href="../../guides/index.html">Technical Guides</a></li>
+            <li><a href="../../guides/webp-vs-avif-guide/index.html">WebP vs. AVIF Guide</a></li>
+            <li><a href="../../ar/index.html">النسخة العربية</a></li>
+            <li><a href="../../es/index.html">Versión en Español</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company &amp; Legal</h4>
+          <ul>
+            <li><a href="../../about.html">About QuickToolls</a></li>
+            <li><a href="../../contact.html">Contact</a></li>
+            <li><a href="../../privacy.html">Privacy Policy</a></li>
+            <li><a href="../../terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 QuickToolls (quicktoolls.com). All rights reserved.</span>
+        <span>Built for speed and client-side privacy.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/js/config.js"></script>
+  <script src="../../assets/js/app.js"></script>
+  <script src="../../assets/js/word-counter.js"></script>
+</body>
+</html>

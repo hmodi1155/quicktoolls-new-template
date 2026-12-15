@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عداد الكلمات والحروف أونلاين — تحليل فوري للنصوص | QuickToolls</title>
+  <meta name="description" content="احسب عدد الكلمات والحروف مع المسافات وبدونها وعدد الجمل والفقرات ووقت القراءة وكثافة الكلمات المفتاحية مباشرة في متصفحك.">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/img/favicon.svg">
+  <link rel="canonical" href="https://quicktoolls.com/ar/tools/word-counter/">
+  <link rel="alternate" hreflang="en" href="https://quicktoolls.com/tools/word-counter/">
+  <link rel="alternate" hreflang="ar" href="https://quicktoolls.com/ar/tools/word-counter/">
+  <link rel="alternate" hreflang="x-default" href="https://quicktoolls.com/tools/word-counter/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-root="../../../">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" aria-label="QuickToolls Home">
+        <img src="../../../assets/img/favicon.svg" alt="" class="brand-logo" width="38" height="38">
+        <span>Quick<span class="brand-accent">Toolls</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="./index.html" class="active">كل الأدوات</a>
+        <a href="../../../guides/index.html" class="">الأدلة والمقالات</a>
+        <a href="../../../about.html" class="">من نحن</a>
+        <a href="../../../contact.html" class="">اتصل بنا</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="بحث سريع">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="cmd-trigger-label">بحث سريع</span>
+          <span class="kbd-badge">Ctrl K</span>
+        </button>
+
+        <div class="lang-switcher" aria-label="Language">
+          <a href="../../../tools/word-counter/index.html" class="" hreflang="en">EN</a>
+          <a href="./index.html" class="active" hreflang="ar">AR</a>
+          <a href="../../../es/index.html" class="" hreflang="es">ES</a>
+        </div>
+
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"></button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-narrow">
+    <nav class="breadcrumbs" aria-label="مسار الصفحة">
+      <a href="../../index.html">الرئيسية</a>
+      <span>/</span>
+      <a href="../../index.html#tools">أدوات النصوص</a>
+      <span>/</span>
+      <span>عداد الكلمات والحروف</span>
+    </nav>
+
+    <div class="tool-header">
+      <h1>عداد الكلمات والحروف</h1>
+      <p>أداة دقيقة لحساب عدد الكلمات والحروف والجمل والفقرات ومدة القراءة المتوقعة وكثافة الكلمات الأكثر تكراراً باللغة العربية وغيرها.</p>
+    </div>
+
+    <section class="workspace-card" aria-label="مساحة عمل عداد الكلمات">
+      <div class="stats-bar">
+        <div class="stat-tile"><span class="stat-value" id="statWords">0</span><span class="stat-label">الكلمات</span></div>
+        <div class="stat-tile"><span class="stat-value" id="statChars">0</span><span class="stat-label">الحروف</span></div>
+        <div class="stat-tile"><span class="stat-value" id="statCharsNoSpace">0</span><span class="stat-label">بدون مسافات</span></div>
+        <div class="stat-tile"><span class="stat-value" id="statSentences">0</span><span class="stat-label">الجمل</span></div>
+        <div class="stat-tile"><span class="stat-value" id="statParagraphs">0</span><span class="stat-label">الفقرات</span></div>
+        <div class="stat-tile"><span class="stat-value" id="statReadTime">0 دقيقة</span><span class="stat-label">وقت القراءة</span></div>
+      </div>
+
+      <label for="wcInput" class="sr-only">أدخل النص أو الصقه هنا</label>
+      <textarea id="wcInput" class="tool-textarea" placeholder="اكتب أو الصق مقالك أو بحثك أو منشورك هنا ليتم تحليله فوراً..."></textarea>
+
+      <div class="tool-toolbar">
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="btnCopy">نسخ النص</button>
+          <button type="button" class="btn btn-secondary" id="btnTrim">تنظيف المسافات</button>
+          <button type="button" class="btn btn-secondary" id="btnDownload">تنزيل TXT</button>
+          <button type="button" class="btn btn-secondary" id="btnClear">مسح</button>
+        </div>
+        <div class="privacy-note"><span>&#10003; تتم المعالجة محلياً داخل متصفحك</span></div>
+      </div>
+
+      <div class="keyword-box">
+        <h3>أكثر الكلمات تكراراً (كثافة الكلمات)</h3>
+        <div class="keyword-list" id="keywordList"></div>
+      </div>
+    </section>
+
+    <div class="ad-slot" aria-label="مساحة إعلانية"></div>
+
+    <article class="editorial-card prose">
+      <h2>كيف تستفيد من عداد الكلمات في تحسين كتابتك؟</h2>
+      <p>سواء كنت تكتب مقالاً متوافقاً مع محركات البحث، أو تلتزم بحد معين من الكلمات في بحث جامعي، أو تضبط طول الوصف التعريفي لموقعك، فإن قياس طول النص بدقة يوفر عليك وقت المراجعة. بمجرد لصق النص في الصندوق أعلاه تظهر لك الإحصائيات الست فورياً دون إرسال نصك لأي خادم خارجي.</p>
+
+      <h3>الأطوال المثالية لمختلف أنواع المحتوى</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>نوع المحتوى</th><th>الطول الموصى به</th><th>السبب</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>عنوان الصفحة في جوجل</td><td>50 – 60 حرفاً</td><td>يضمن ظهور العنوان كاملاً في نتائج البحث دون اقتصاص.</td></tr>
+            <tr><td>الوصف التعريفي (Meta Description)</td><td>140 – 155 حرفاً</td><td>يعرض ملخصاً واضحاً يشجع القارئ على النقر قبل انقطاع النص.</td></tr>
+            <tr><td>مقال تعليمي أو دليل شامل</td><td>800 – 1500 كلمة</td><td>يغطي الموضوع بأمثلة عملية وجداول مفيدة ترفع قيمة الصفحة.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>أسئلة شائعة حول عداد الكلمات</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>كيف يتم حساب وقت القراءة التقريبي؟</summary>
+          <div class="faq-answer">يُحسب وقت القراءة بقسمة إجمالي عدد الكلمات على متوسط سرعة القراءة الصامتة للشخص البالغ وهو 200 كلمة في الدقيقة، مع التقريب لأقرب دقيقة.</div>
+        </details>
+        <details class="faq-item">
+          <summary>ما الفرق بين عدد الحروف وعدد الحروف بدون مسافات؟</summary>
+          <div class="faq-answer">يشمل عدد الحروف الكلي جميع المسافات وعلامات الترقيم والأسطر الجديدة، بينما يستثني خيار «بدون مسافات» الفراغات وهو المعيار المعتمد غالباً في مكاتب الترجمة والمجلات العلمية.</div>
+        </details>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="../../../ar/index.html" class="brand">
+            <img src="../../../assets/img/favicon.svg" alt="" class="brand-logo" width="36" height="36">
+            <span>Quick<span class="brand-accent">Toolls</span></span>
+          </a>
+          <p>أدوات متصفح سريعة ومجانية تحترم خصوصيتك لإنجاز أعمال النصوص والصور وملفات PDF والبرمجة محلياً دون رفع ملفاتك.</p>
+        </div>
+        <div class="footer-col">
+          <h4>الأدوات الرئيسية</h4>
+          <ul>
+            <li><a href="../../../ar/tools/word-counter/index.html">عداد الكلمات والحروف</a></li>
+            <li><a href="../../../ar/tools/image-compressor/index.html">ضغط الصور وتحويل WebP</a></li>
+            <li><a href="../../../ar/tools/json-formatter/index.html">منسّق وفاحص JSON</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>الأدلة واللغات</h4>
+          <ul>
+            <li><a href="../../../guides/index.html">الأدلة التعليمية</a></li>
+            <li><a href="../../../index.html">English</a></li>
+            <li><a href="../../../es/index.html">Español</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>الشركة والسياسات</h4>
+          <ul>
+            <li><a href="../../../about.html">من نحن</a></li>
+            <li><a href="../../../contact.html">اتصل بنا</a></li>
+            <li><a href="../../../privacy.html">سياسة الخصوصية</a></li>
+            <li><a href="../../../terms.html">الشروط والأحكام</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 QuickToolls (quicktoolls.com). جميع الحقوق محفوظة.</span>
+        <span>معالجة محلية 100% داخل متصفحك.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../assets/js/config.js"></script>
+  <script src="../../../assets/js/app.js"></script>
+  <script src="../../../assets/js/word-counter.js"></script>
+</body>
+</html>

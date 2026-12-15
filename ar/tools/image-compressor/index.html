@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ضغط الصور وتحويلها إلى WebP أونلاين بدون رفع | QuickToolls</title>
+  <meta name="description" content="قلّل حجم صور PNG وJPG وWebP وحوّلها إلى صيغة WebP الحديثة مباشرة داخل متصفحك بخصوصية تامة.">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/img/favicon.svg">
+  <link rel="canonical" href="https://quicktoolls.com/ar/tools/image-compressor/">
+  <link rel="alternate" hreflang="en" href="https://quicktoolls.com/tools/image-compressor/">
+  <link rel="alternate" hreflang="ar" href="https://quicktoolls.com/ar/tools/image-compressor/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body data-root="../../../">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" aria-label="QuickToolls Home">
+        <img src="../../../assets/img/favicon.svg" alt="" class="brand-logo" width="38" height="38">
+        <span>Quick<span class="brand-accent">Toolls</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="./index.html" class="active">كل الأدوات</a>
+        <a href="../../../guides/index.html" class="">الأدلة والمقالات</a>
+        <a href="../../../about.html" class="">من نحن</a>
+        <a href="../../../contact.html" class="">اتصل بنا</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="بحث سريع">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="cmd-trigger-label">بحث سريع</span>
+          <span class="kbd-badge">Ctrl K</span>
+        </button>
+
+        <div class="lang-switcher" aria-label="Language">
+          <a href="../../../tools/image-compressor/index.html" class="" hreflang="en">EN</a>
+          <a href="./index.html" class="active" hreflang="ar">AR</a>
+          <a href="../../../es/index.html" class="" hreflang="es">ES</a>
+        </div>
+
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"></button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-narrow">
+    <nav class="breadcrumbs" aria-label="مسار الصفحة">
+      <a href="../../index.html">الرئيسية</a><span>/</span><a href="../../index.html#tools">أدوات الصور</a><span>/</span><span>ضغط الصور</span>
+    </nav>
+
+    <div class="tool-header">
+      <h1>ضغط الصور وتحويلها إلى WebP</h1>
+      <p>قلّل حجم ملفات الصور، وعدّل العرض الأقصى، وحوّل صور PNG وJPG إلى صيغة WebP السريعة محلياً على جهازك.</p>
+    </div>
+
+    <section class="workspace-card">
+      <div class="dropzone" id="imgDropzone">
+        <p style="margin:0 0 6px;font-weight:700;font-size:1.05rem;">اسحب الصورة وأفلتها هنا أو اضغط لاختيار ملف</p>
+        <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">يدعم PNG وJPG وWebP &bull; تتم المعالجة 100% على جهازك</p>
+        <input type="file" id="imgFileInput" accept="image/png,image/jpeg,image/webp" class="sr-only">
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-field">
+          <label for="imgQuality">جودة الضغط: <span id="imgQualityVal">80%</span></label>
+          <input type="range" id="imgQuality" min="15" max="100" value="80">
+        </div>
+        <div class="control-field">
+          <label for="imgFormat">صيغة الحفظ</label>
+          <select id="imgFormat">
+            <option value="image/webp" selected>WebP (الأصغر حجماً والأفضل للويب)</option>
+            <option value="image/jpeg">JPEG (توافق شامل)</option>
+            <option value="image/png">PNG (بدون فقدان جودة)</option>
+          </select>
+        </div>
+        <div class="control-field">
+          <label for="imgMaxWidth">أقصى عرض بالبكسل (اختياري)</label>
+          <input type="number" id="imgMaxWidth" placeholder="الحفاظ على الحجم الأصلي" min="100" max="8000">
+        </div>
+      </div>
+
+      <div id="imgResultBox" style="display:none;margin-top:24px;">
+        <div class="stats-bar">
+          <div class="stat-tile"><span class="stat-value" id="statOrigSize">0 KB</span><span class="stat-label">الحجم الأصلي</span></div>
+          <div class="stat-tile"><span class="stat-value" id="statNewSize">0 KB</span><span class="stat-label">الحجم بعد الضغط</span></div>
+          <div class="stat-tile"><span class="stat-value" id="statSavedPct">0%</span><span class="stat-label">نسبة التوفير</span></div>
+        </div>
+        <div style="text-align:center;margin:16px 0;">
+          <img id="imgPreview" alt="معاينة الصورة المضغوطة" style="max-height:260px;margin:0 auto;border-radius:12px;border:1px solid var(--border);">
+        </div>
+        <div class="tool-toolbar">
+          <a id="btnDownloadImg" class="btn btn-primary" href="#" download="compressed.webp">تنزيل الصورة المضغوطة</a>
+          <div class="privacy-note"><span>&#10003; بدون رفع للسيرفر</span></div>
+        </div>
+      </div>
+    </section>
+
+    <article class="editorial-card prose">
+      <h2>نصائح للحصول على أصغر حجم صورة بأعلى وضوح</h2>
+      <ul>
+        <li><strong>للنشر في المواقع والمدونات:</strong> اختر صيغة <strong>WebP</strong> مع عرض أقصى <code>1200</code> بكسل وجودة <code>80%</code>.</li>
+        <li><strong>للرفع في المنصات الرسمية (أقل من 50 أو 100 كيلوبايت):</strong> ضع العرض الأقصى <code>800</code> بكسل وحرّك شريط الجودة بين <code>55%</code> و<code>70%</code> حتى تصل للحجم المطلوب.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="../../../ar/index.html" class="brand">
+            <img src="../../../assets/img/favicon.svg" alt="" class="brand-logo" width="36" height="36">
+            <span>Quick<span class="brand-accent">Toolls</span></span>
+          </a>
+          <p>أدوات متصفح سريعة ومجانية تحترم خصوصيتك لإنجاز أعمال النصوص والصور وملفات PDF والبرمجة محلياً دون رفع ملفاتك.</p>
+        </div>
+        <div class="footer-col">
+          <h4>الأدوات الرئيسية</h4>
+          <ul>
+            <li><a href="../../../ar/tools/word-counter/index.html">عداد الكلمات والحروف</a></li>
+            <li><a href="../../../ar/tools/image-compressor/index.html">ضغط الصور وتحويل WebP</a></li>
+            <li><a href="../../../ar/tools/json-formatter/index.html">منسّق وفاحص JSON</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>الأدلة واللغات</h4>
+          <ul>
+            <li><a href="../../../guides/index.html">الأدلة التعليمية</a></li>
+            <li><a href="../../../index.html">English</a></li>
+            <li><a href="../../../es/index.html">Español</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>الشركة والسياسات</h4>
+          <ul>
+            <li><a href="../../../about.html">من نحن</a></li>
+            <li><a href="../../../contact.html">اتصل بنا</a></li>
+            <li><a href="../../../privacy.html">سياسة الخصوصية</a></li>
+            <li><a href="../../../terms.html">الشروط والأحكام</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 QuickToolls (quicktoolls.com). جميع الحقوق محفوظة.</span>
+        <span>معالجة محلية 100% داخل متصفحك.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../assets/js/config.js"></script>
+  <script src="../../../assets/js/app.js"></script>
+  <script src="../../../assets/js/image-compressor.js"></script>
+</body>
+</html>

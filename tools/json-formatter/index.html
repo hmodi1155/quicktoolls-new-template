@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSON Formatter, Beautifier &amp; Validator Online | QuickToolls</title>
+  <meta name="description" content="Format, minify, and validate JSON payloads directly in your browser. Zero server logging keeps API keys and payloads 100% private.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+  <link rel="canonical" href="https://quicktoolls.com/tools/json-formatter/">
+  <link rel="alternate" hreflang="en" href="https://quicktoolls.com/tools/json-formatter/">
+  <link rel="alternate" hreflang="ar" href="https://quicktoolls.com/ar/tools/json-formatter/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body data-root="../../">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" aria-label="QuickToolls Home">
+        <img src="../../assets/img/favicon.svg" alt="" class="brand-logo" width="38" height="38">
+        <span>Quick<span class="brand-accent">Toolls</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="./index.html" class="active">All Tools</a>
+        <a href="../../guides/index.html" class="">Guides</a>
+        <a href="../../about.html" class="">About</a>
+        <a href="../../contact.html" class="">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="Quick Jump">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="cmd-trigger-label">Quick Jump</span>
+          <span class="kbd-badge">Ctrl K</span>
+        </button>
+
+        <div class="lang-switcher" aria-label="Language">
+          <a href="./index.html" class="active" hreflang="en">EN</a>
+          <a href="../../ar/tools/json-formatter/index.html" class="" hreflang="ar">AR</a>
+          <a href="../../es/index.html" class="" hreflang="es">ES</a>
+        </div>
+
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"></button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a><span>/</span><a href="../../index.html#tools">Developer Tools</a><span>/</span><span>JSON Formatter</span>
+    </nav>
+
+    <div class="tool-header">
+      <h1>JSON Formatter &amp; Validator</h1>
+      <p>Beautify messy API responses, minify production config files, and validate JSON syntax locally in your browser.</p>
+    </div>
+
+    <section class="workspace-card">
+      <label for="jsonInput" class="sr-only">Paste JSON payload</label>
+      <textarea id="jsonInput" class="tool-textarea code-area" placeholder='{"example": "Paste raw JSON here and click Beautify..."}'></textarea>
+
+      <div class="tool-toolbar">
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="btnFormat2">Beautify (2 Spaces)</button>
+          <button type="button" class="btn btn-secondary" id="btnFormat4">4 Spaces</button>
+          <button type="button" class="btn btn-secondary" id="btnMinify">Minify</button>
+          <button type="button" class="btn btn-secondary" id="btnSample">Load Sample</button>
+          <button type="button" class="btn btn-secondary" id="btnCopyJson">Copy</button>
+          <button type="button" class="btn btn-secondary" id="btnDownloadJson">Download .JSON</button>
+          <button type="button" class="btn btn-secondary" id="btnClearJson">Clear</button>
+        </div>
+        <div class="privacy-note"><span>&#10003; Never sent to any server</span></div>
+      </div>
+      <div id="jsonStatus" class="status-banner" role="status"></div>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <article class="editorial-card prose">
+      <h2>Why Developers Validate JSON Locally</h2>
+      <p>API responses and configuration files often contain authentication tokens, internal endpoints, or customer records. Pasting production JSON into server-backed formatters risks logging sensitive data externally. QuickToolls runs native <code>JSON.parse()</code> and <code>JSON.stringify()</code> inside your browser tab so payloads never touch a remote server.</p>
+      <h3>Most Common JSON Syntax Mistakes</h3>
+      <ul>
+        <li><strong>Trailing commas:</strong> Unlike JavaScript objects, strict RFC 8259 JSON forbids a comma after the final property in an object or array.</li>
+        <li><strong>Single quotes:</strong> All keys and string values must use double quotes (<code>"key"</code>), never single quotes (<code>'key'</code>).</li>
+        <li><strong>Unescaped control characters:</strong> Raw line breaks inside a string value must be escaped as <code>\n</code>.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="../../index.html" class="brand">
+            <img src="../../assets/img/favicon.svg" alt="" class="brand-logo" width="36" height="36">
+            <span>Quick<span class="brand-accent">Toolls</span></span>
+          </a>
+          <p>Fast, privacy-first browser utilities engineered for writers, designers, students, and developers. Zero server uploads.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Popular Utilities</h4>
+          <ul>
+            <li><a href="../../tools/word-counter/index.html">Word &amp; Character Counter</a></li>
+            <li><a href="../../tools/image-compressor/index.html">Image Compressor &amp; WebP</a></li>
+            <li><a href="../../tools/json-formatter/index.html">JSON Formatter &amp; Validator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides &amp; Languages</h4>
+          <ul>
+            <li><a href="../../guides/index.html">Technical Guides</a></li>
+            <li><a href="../../guides/webp-vs-avif-guide/index.html">WebP vs. AVIF Guide</a></li>
+            <li><a href="../../ar/index.html">النسخة العربية</a></li>
+            <li><a href="../../es/index.html">Versión en Español</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company &amp; Legal</h4>
+          <ul>
+            <li><a href="../../about.html">About QuickToolls</a></li>
+            <li><a href="../../contact.html">Contact</a></li>
+            <li><a href="../../privacy.html">Privacy Policy</a></li>
+            <li><a href="../../terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 QuickToolls (quicktoolls.com). All rights reserved.</span>
+        <span>Built for speed and client-side privacy.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/js/config.js"></script>
+  <script src="../../assets/js/app.js"></script>
+  <script src="../../assets/js/json-formatter.js"></script>
+</body>
+</html>

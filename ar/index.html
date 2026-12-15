@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickToolls — أدوات متصفح سريعة وآمنة للنصوص والصور وملفات PDF</title>
+  <meta name="description" content="مجموعة أدوات احترافية مجانية تعمل مباشرة داخل متصفحك لضغط الصور وتحليل النصوص وتنسيق JSON وإدارة PDF دون رفع ملفاتك لأي خادم.">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="canonical" href="https://quicktoolls.com/ar/">
+  <link rel="alternate" hreflang="en" href="https://quicktoolls.com/">
+  <link rel="alternate" hreflang="ar" href="https://quicktoolls.com/ar/">
+  <link rel="alternate" hreflang="es" href="https://quicktoolls.com/es/">
+  <link rel="alternate" hreflang="x-default" href="https://quicktoolls.com/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="../">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" aria-label="QuickToolls Home">
+        <img src="../assets/img/favicon.svg" alt="" class="brand-logo" width="38" height="38">
+        <span>Quick<span class="brand-accent">Toolls</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="./index.html" class="active">كل الأدوات</a>
+        <a href="../guides/index.html" class="">الأدلة والمقالات</a>
+        <a href="../about.html" class="">من نحن</a>
+        <a href="../contact.html" class="">اتصل بنا</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="بحث سريع">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="cmd-trigger-label">بحث سريع</span>
+          <span class="kbd-badge">Ctrl K</span>
+        </button>
+
+        <div class="lang-switcher" aria-label="Language">
+          <a href="../index.html" class="" hreflang="en">EN</a>
+          <a href="./index.html" class="active" hreflang="ar">AR</a>
+          <a href="../es/index.html" class="" hreflang="es">ES</a>
+        </div>
+
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"></button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge-pill">
+          <span class="badge-dot"></span>
+          <span>معالجة محلية 100% داخل متصفحك &bull; بدون رفع ملفات</span>
+        </div>
+        <h1>أدوات متصفح احترافية مصممة <span class="gradient-text">للسرعة والخصوصية</span></h1>
+        <p class="hero-subtitle">اضغط الصور، حلّل النصوص، نسّق ملفات JSON، ونظّم مستندات PDF مباشرة على جهازك بخصوصية تامة وبسرعة فورية.</p>
+
+        <div class="search-wrap">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="toolSearch" class="search-input" placeholder="ابحث عن أداة (مثل: عداد الكلمات، ضغط الصور، JSON)..." aria-label="البحث عن أداة">
+          <span class="kbd-badge search-shortcut">Ctrl + K</span>
+        </div>
+
+        <div class="category-pills" role="tablist" aria-label="تصنيفات الأدوات">
+          <button class="pill-btn active" type="button" data-filter="all">جميع التصنيفات</button>
+          <button class="pill-btn" type="button" data-filter="text">أدوات النصوص</button>
+          <button class="pill-btn" type="button" data-filter="image">أدوات الصور</button>
+          <button class="pill-btn" type="button" data-filter="pdf">ملفات PDF</button>
+          <button class="pill-btn" type="button" data-filter="dev">للمطورين</button>
+          <button class="pill-btn" type="button" data-filter="calc">الحاسبات</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pinned-section" id="pinnedSection">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>أدواتك المثبتة في المفضلة</h2>
+            <p>وصول سريع للأدوات التي قمت بتمييزها بنجمة.</p>
+          </div>
+        </div>
+        <div class="tools-grid" id="pinnedGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="tools">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>الأدوات الأكثر استخداماً</h2>
+            <p>اضغط على أيقونة النجمة لتثبيت أي أداة في شريط المفضلة الخاص بك.</p>
+          </div>
+        </div>
+
+        <div class="tools-grid">
+          <div class="tool-card-wrap" data-tool-id="word-counter">
+            <button type="button" class="pin-btn" aria-label="تثبيت عداد الكلمات"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+            <a href="./tools/word-counter/index.html" class="tool-card" data-category="text">
+              <div class="tool-card-top">
+                <div class="tool-icon">ع</div>
+                <span class="tool-tag">نصوص</span>
+              </div>
+              <h3>عداد الكلمات والحروف</h3>
+              <p>احسب عدد الكلمات والحروف والجمل والفقرات ووقت القراءة وكثافة الكلمات الأكثر تكراراً فوراً.</p>
+              <div class="tool-card-footer"><span>فتح الأداة</span><span>&larr;</span></div>
+            </a>
+          </div>
+
+          <div class="tool-card-wrap" data-tool-id="image-compressor">
+            <button type="button" class="pin-btn" aria-label="تثبيت ضاغط الصور"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+            <a href="./tools/image-compressor/index.html" class="tool-card" data-category="image">
+              <div class="tool-card-top">
+                <div class="tool-icon">صورة</div>
+                <span class="tool-tag">صور</span>
+              </div>
+              <h3>ضغط الصور وتحويلها إلى WebP</h3>
+              <p>قلّل حجم صور PNG وJPG وWebP داخل متصفحك مع التحكم في الجودة والأبعاد ومعاينة التوفير فوراً.</p>
+              <div class="tool-card-footer"><span>فتح الأداة</span><span>&larr;</span></div>
+            </a>
+          </div>
+
+          <div class="tool-card-wrap" data-tool-id="json-formatter">
+            <button type="button" class="pin-btn" aria-label="تثبيت منسق JSON"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+            <a href="./tools/json-formatter/index.html" class="tool-card" data-category="dev">
+              <div class="tool-card-top">
+                <div class="tool-icon">{}</div>
+                <span class="tool-tag">مطورون</span>
+              </div>
+              <h3>منسّق وفاحص JSON</h3>
+              <p>رتّب أكواد JSON واضغطها واكتشف أخطاء الصياغة البرمجية محلياً دون إرسال بياناتك لأي خادم.</p>
+              <div class="tool-card-footer"><span>فتح الأداة</span><span>&larr;</span></div>
+            </a>
+          </div>
+
+          <div class="tool-card-wrap" data-tool-id="pdf-merge">
+            <button type="button" class="pin-btn" aria-label="تثبيت دمج PDF"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+            <a href="./tools/word-counter/index.html" class="tool-card" data-category="pdf">
+              <div class="tool-card-top">
+                <div class="tool-icon">PDF</div>
+                <span class="tool-tag">PDF</span>
+              </div>
+              <h3>دمج وترتيب صفحات PDF</h3>
+              <p>ادمج عدة مستندات PDF في ملف واحد وأعد ترتيب الصفحات واحذف غير المطلوب منها داخل متصفحك.</p>
+              <div class="tool-card-footer"><span>فتح الأداة</span><span>&larr;</span></div>
+            </a>
+          </div>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          لم يتم العثور على أداة مطابقة لبحثك. جرّب كلمة أخرى مثل <strong>كلمات</strong> أو <strong>صور</strong> أو <strong>JSON</strong>.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>لماذا يثق المحترفون في QuickToolls؟</h2>
+            <p>بنية برمجية حديثة تضع سرعة الأداء وحماية خصوصيتك في المقدمة.</p>
+          </div>
+        </div>
+        <div class="features-grid">
+          <div class="feature-box">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>ملفاتك لا تغادر جهازك أبداً</h3>
+            <p>تعمل جميع الأدوات داخل ذاكرة متصفحك عبر JavaScript وCanvas API، ما يضمن بقاء مستنداتك وصورك السرية على جهازك فقط.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3>سرعة فتح فورية بدون تعقيد</h3>
+            <p>تصميم خفيف ونظيف يعمل بسلاسة تامة على الهواتف الذكية وأجهزة الكمبيوتر دون انتظار تحميل السيرفرات.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3>دعم عربي أصيل (RTL)</h3>
+            <p>واجهة عربية متكاملة مع شروحات عملية وجداول إرشادية مفيدة لكل أداة دون تداخل في اللغات.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="../ar/index.html" class="brand">
+            <img src="../assets/img/favicon.svg" alt="" class="brand-logo" width="36" height="36">
+            <span>Quick<span class="brand-accent">Toolls</span></span>
+          </a>
+          <p>أدوات متصفح سريعة ومجانية تحترم خصوصيتك لإنجاز أعمال النصوص والصور وملفات PDF والبرمجة محلياً دون رفع ملفاتك.</p>
+        </div>
+        <div class="footer-col">
+          <h4>الأدوات الرئيسية</h4>
+          <ul>
+            <li><a href="../ar/tools/word-counter/index.html">عداد الكلمات والحروف</a></li>
+            <li><a href="../ar/tools/image-compressor/index.html">ضغط الصور وتحويل WebP</a></li>
+            <li><a href="../ar/tools/json-formatter/index.html">منسّق وفاحص JSON</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>الأدلة واللغات</h4>
+          <ul>
+            <li><a href="../guides/index.html">الأدلة التعليمية</a></li>
+            <li><a href="../index.html">English</a></li>
+            <li><a href="../es/index.html">Español</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>الشركة والسياسات</h4>
+          <ul>
+            <li><a href="../about.html">من نحن</a></li>
+            <li><a href="../contact.html">اتصل بنا</a></li>
+            <li><a href="../privacy.html">سياسة الخصوصية</a></li>
+            <li><a href="../terms.html">الشروط والأحكام</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 QuickToolls (quicktoolls.com). جميع الحقوق محفوظة.</span>
+        <span>معالجة محلية 100% داخل متصفحك.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

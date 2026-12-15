@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Compressor &amp; WebP Converter Online — Zero Upload | QuickToolls</title>
+  <meta name="description" content="Compress PNG, JPG, and WebP images or convert photos to lightweight WebP directly in your browser without uploading files.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+  <link rel="canonical" href="https://quicktoolls.com/tools/image-compressor/">
+  <link rel="alternate" hreflang="en" href="https://quicktoolls.com/tools/image-compressor/">
+  <link rel="alternate" hreflang="ar" href="https://quicktoolls.com/ar/tools/image-compressor/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body data-root="../../">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" aria-label="QuickToolls Home">
+        <img src="../../assets/img/favicon.svg" alt="" class="brand-logo" width="38" height="38">
+        <span>Quick<span class="brand-accent">Toolls</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="./index.html" class="active">All Tools</a>
+        <a href="../../guides/index.html" class="">Guides</a>
+        <a href="../../about.html" class="">About</a>
+        <a href="../../contact.html" class="">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="Quick Jump">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="cmd-trigger-label">Quick Jump</span>
+          <span class="kbd-badge">Ctrl K</span>
+        </button>
+
+        <div class="lang-switcher" aria-label="Language">
+          <a href="./index.html" class="active" hreflang="en">EN</a>
+          <a href="../../ar/tools/image-compressor/index.html" class="" hreflang="ar">AR</a>
+          <a href="../../es/index.html" class="" hreflang="es">ES</a>
+        </div>
+
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"></button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a><span>/</span><a href="../../index.html#tools">Image Studio</a><span>/</span><span>Image Compressor</span>
+    </nav>
+
+    <div class="tool-header">
+      <h1>Image Compressor &amp; WebP Converter</h1>
+      <p>Shrink photo file sizes, resize large dimensions, and convert PNG or JPG files to modern WebP locally in your browser.</p>
+    </div>
+
+    <section class="workspace-card">
+      <div class="dropzone" id="imgDropzone">
+        <p style="margin:0 0 6px;font-weight:700;font-size:1.05rem;">Drop an image here or click to choose a file</p>
+        <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">Supports PNG, JPG, and WebP &bull; Processed 100% on your device</p>
+        <input type="file" id="imgFileInput" accept="image/png,image/jpeg,image/webp" class="sr-only">
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-field">
+          <label for="imgQuality">Compression Quality: <span id="imgQualityVal">80%</span></label>
+          <input type="range" id="imgQuality" min="15" max="100" value="80">
+        </div>
+        <div class="control-field">
+          <label for="imgFormat">Output Format</label>
+          <select id="imgFormat">
+            <option value="image/webp" selected>WebP (Smallest &amp; Recommended)</option>
+            <option value="image/jpeg">JPEG (Universal Compatibility)</option>
+            <option value="image/png">PNG (Lossless)</option>
+          </select>
+        </div>
+        <div class="control-field">
+          <label for="imgMaxWidth">Max Width (px, optional)</label>
+          <input type="number" id="imgMaxWidth" placeholder="Keep original" min="100" max="8000">
+        </div>
+      </div>
+
+      <div id="imgResultBox" style="display:none;margin-top:24px;">
+        <div class="stats-bar">
+          <div class="stat-tile"><span class="stat-value" id="statOrigSize">0 KB</span><span class="stat-label">Original Size</span></div>
+          <div class="stat-tile"><span class="stat-value" id="statNewSize">0 KB</span><span class="stat-label">Compressed Size</span></div>
+          <div class="stat-tile"><span class="stat-value" id="statSavedPct">0%</span><span class="stat-label">Saved</span></div>
+        </div>
+        <div style="text-align:center;margin:16px 0;">
+          <img id="imgPreview" alt="Compressed preview" style="max-height:260px;margin:0 auto;border-radius:12px;border:1px solid var(--border);">
+        </div>
+        <div class="tool-toolbar">
+          <a id="btnDownloadImg" class="btn btn-primary" href="#" download="compressed.webp">Download Compressed Image</a>
+          <div class="privacy-note"><span>&#10003; Zero server upload</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <article class="editorial-card prose">
+      <h2>How Client-Side Image Compression Works</h2>
+      <p>This utility decodes your selected image inside an off-screen HTML5 <code>&lt;canvas&gt;</code> element and re-encodes it using your browser's native WebP or JPEG encoder. Because encoding happens on your own CPU/GPU, large multi-megabyte photos compress in milliseconds without waiting for slow uploads.</p>
+      <h3>Recommended Settings for Web Publishing</h3>
+      <ul>
+        <li><strong>Blog &amp; Article Images:</strong> Set Max Width to <code>1200</code> px, Format to <strong>WebP</strong>, and Quality to <code>78%–82%</code>.</li>
+        <li><strong>Form &amp; Portal Uploads (Under 50 KB / 100 KB):</strong> Lower Max Width to <code>800</code> px and adjust the Quality slider between <code>55%</code> and <code>70%</code> while watching the Compressed Size tile live.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="../../index.html" class="brand">
+            <img src="../../assets/img/favicon.svg" alt="" class="brand-logo" width="36" height="36">
+            <span>Quick<span class="brand-accent">Toolls</span></span>
+          </a>
+          <p>Fast, privacy-first browser utilities engineered for writers, designers, students, and developers. Zero server uploads.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Popular Utilities</h4>
+          <ul>
+            <li><a href="../../tools/word-counter/index.html">Word &amp; Character Counter</a></li>
+            <li><a href="../../tools/image-compressor/index.html">Image Compressor &amp; WebP</a></li>
+            <li><a href="../../tools/json-formatter/index.html">JSON Formatter &amp; Validator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides &amp; Languages</h4>
+          <ul>
+            <li><a href="../../guides/index.html">Technical Guides</a></li>
+            <li><a href="../../guides/webp-vs-avif-guide/index.html">WebP vs. AVIF Guide</a></li>
+            <li><a href="../../ar/index.html">النسخة العربية</a></li>
+            <li><a href="../../es/index.html">Versión en Español</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company &amp; Legal</h4>
+          <ul>
+            <li><a href="../../about.html">About QuickToolls</a></li>
+            <li><a href="../../contact.html">Contact</a></li>
+            <li><a href="../../privacy.html">Privacy Policy</a></li>
+            <li><a href="../../terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 QuickToolls (quicktoolls.com). All rights reserved.</span>
+        <span>Built for speed and client-side privacy.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/js/config.js"></script>
+  <script src="../../assets/js/app.js"></script>
+  <script src="../../assets/js/image-compressor.js"></script>
+</body>
+</html>

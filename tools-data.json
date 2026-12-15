@@ -1,0 +1,45 @@
+{
+  "site_url": "https://quicktoolls.com",
+  "site_name": "QuickToolls",
+  "tools": [
+    {
+      "slug": "word-counter",
+      "category": "text",
+      "icon": "Aa",
+      "en": {
+        "title": "Word & Character Counter",
+        "meta_desc": "Count words, characters, sentences, paragraphs, and reading time instantly in your browser.",
+        "lead": "Measure exact word count, characters, sentences, and keyword density in real time.",
+        "guide_h2": "How to Use the Word & Character Counter",
+        "guide_p": "Paste your draft into the workspace above to measure words, characters with and without spaces, and reading time locally without uploading your text.",
+        "faq": [
+          {
+            "q": "How is reading time estimated?",
+            "a": "Reading time uses an average silent reading speed of 200 words per minute."
+          },
+          {
+            "q": "Is my text uploaded to a server?",
+            "a": "No. Everything runs locally inside your browser tab."
+          }
+        ]
+      },
+      "ar": {
+        "title": "عداد الكلمات والحروف",
+        "meta_desc": "احسب عدد الكلمات والحروف والجمل والفقرات ووقت القراءة مباشرة في متصفحك.",
+        "lead": "قياس دقيق لعدد الكلمات والحروف والجمل وكثافة الكلمات المفتاحية فوراً.",
+        "guide_h2": "طريقة استخدام عداد الكلمات والحروف",
+        "guide_p": "الصق النص في المساحة أعلاه لمعرفة عدد الكلمات والحروف مع المسافات وبدونها ووقت القراءة المتوقع دون إرسال النص لأي خادم.",
+        "faq": [
+          {
+            "q": "كيف يُحسب وقت القراءة؟",
+            "a": "يُحسب على أساس متوسط 200 كلمة في الدقيقة."
+          },
+          {
+            "q": "هل يتم حفظ نصي على السيرفر؟",
+            "a": "لا، تتم المعالجة بالكامل داخل متصفحك."
+          }
+        ]
+      }
+    }
+  ]
+}
